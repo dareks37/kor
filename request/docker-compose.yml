@@ -1,0 +1,23 @@
+services:
+  request:
+    build: .
+    ports:
+      - "8081:8081"
+    restart: unless-stopped
+    environment:
+      - RESPONSE_URL=http://response:8080
+      - KTOR_THREADS=3
+    deploy:
+      resources:
+        limits:
+          cpus: "3.0"
+          memory: 512M
+        reservations:
+          cpus: "1.0"
+          memory: 128M
+    networks:
+      - kor-network
+
+networks:
+  kor-network:
+    external: true

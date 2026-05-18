@@ -1,0 +1,15 @@
+# Results / data files
+*.txt
+
+# Gradle
+.gradle/
+build/
+**/build/
+*.class
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store

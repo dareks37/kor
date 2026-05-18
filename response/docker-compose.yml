@@ -1,0 +1,22 @@
+services:
+  response:
+    build: .
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    environment:
+      - KTOR_THREADS=5
+    deploy:
+      resources:
+        limits:
+          cpus: "5.0"
+          memory: 512M
+        reservations:
+          cpus: "1.0"
+          memory: 128M
+    networks:
+      - kor-network
+
+networks:
+  kor-network:
+    name: kor-network
